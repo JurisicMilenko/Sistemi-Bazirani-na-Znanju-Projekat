@@ -1,0 +1,17 @@
+<form [formGroup]="registracijaForm">
+    <div class="form-container">
+        <h1>Registracija</h1>
+        <mat-form-field>
+            <mat-label>Hashtagovi (odvojeni spacom)</mat-label>
+            <input matInput formControlName="hashtagovi" required>
+            <mat-error *ngIf="registracijaForm.get('hashtagovi')?.hasError('required')">Šifra je obavezna</mat-error>
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Tekst</mat-label>
+            <input matInput formControlName="tekst" required>
+            <mat-error *ngIf="registracijaForm.get('tekst')?.hasError('required')">Ime je obavezno</mat-error>
+        </mat-form-field>
+
+        <button class="submit-dugme" mat-raised-button color="primary" (click)="onSubmit()">Potvrdi</button>
+    </div>
+</form>

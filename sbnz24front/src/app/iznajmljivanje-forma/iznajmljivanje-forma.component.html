@@ -1,0 +1,53 @@
+<div class="container">
+  <h2>Iznajmljivanje</h2>
+  <form (ngSubmit)="onSubmit()">
+    <div class="form-group">
+      <mat-form-field appearance="fill">
+        <mat-label>Datum preuzimanja</mat-label>
+        <input matInput [matDatepicker]="zakazivanjePicker" [(ngModel)]="vremeZakazivanjaDate"
+          name="vremeZakazivanjaDate">
+        <mat-datepicker-toggle matSuffix [for]="zakazivanjePicker"></mat-datepicker-toggle>
+        <mat-datepicker touchUi #zakazivanjePicker></mat-datepicker>
+      </mat-form-field>
+    </div>
+
+    <div class="form-group">
+      <mat-form-field appearance="fill">
+        <mat-label>Vreme preuzimanja</mat-label>
+        <input matInput type="time" [(ngModel)]="vremeZakazivanjaTime" name="vremeZakazivanjaTime">
+      </mat-form-field>
+    </div>
+
+    <div class="form-group">
+      <mat-form-field appearance="fill">
+        <mat-label>Datum vracanja</mat-label>
+        <input matInput [matDatepicker]="vracanjePicker" [(ngModel)]="vremeRokaZaVracanjeDate"
+          name="vremeRokaZaVracanjeDate">
+        <mat-datepicker-toggle matSuffix [for]="vracanjePicker"></mat-datepicker-toggle>
+        <mat-datepicker touchUi #vracanjePicker></mat-datepicker>
+      </mat-form-field>
+    </div>
+
+    <div class="form-group">
+      <mat-form-field appearance="fill">
+        <mat-label>Vreme vracanja</mat-label>
+        <input matInput type="time" [(ngModel)]="vremeRokaZaVracanjeTime" name="vremeRokaZaVracanjeTime">
+      </mat-form-field>
+    </div>
+
+    <div class="form-group">
+      <mat-form-field appearance="fill">
+        <mat-label>Rezervacija</mat-label>
+        <mat-select [(ngModel)]="rezervacijaId" name="rezervacijaId">
+          <mat-option *ngFor="let id of rezervacije" [value]="id">
+            {{ id }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <div class="form-group">
+      <button mat-raised-button color="primary" type="submit">Potvrdi</button>
+    </div>
+  </form>
+</div>

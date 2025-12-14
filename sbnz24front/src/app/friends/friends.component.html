@@ -1,0 +1,13 @@
+<form [formGroup]="registracijaForm">
+    <div class="form-container">
+        <h1>Registracija</h1>
+        <mat-form-field>
+            <mat-label>Ime korisnika</mat-label>
+            <input matInput formControlName="prijatelj" required>
+        </mat-form-field>
+
+
+        <button class="submit-dugme" mat-raised-button color="primary" (click)="onSubmit()">Potvrdi</button>
+        <button class="submit-dugme" mat-raised-button color="primary" (click)="Blok()">Blokiraj</button>
+    </div>
+</form>

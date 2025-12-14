@@ -1,0 +1,13 @@
+<mat-toolbar color="primary">
+    <div>
+        <p>Turistička aplikacija</p>
+        <div id="buttons">
+            <button color="primary" mat-raised-button [routerLink]="['/']">Početna stranica</button>
+            <button color="primary" mat-raised-button [routerLink]="['post creation']">Napravi objavu</button>
+            <button color="primary" mat-raised-button [routerLink]="['add friend']">Dodaj Prijatelja</button>
+            <button *ngIf="user && user.email === ''" color="accent" mat-raised-button [routerLink]="['registration']">Registracija</button>
+            <button *ngIf="user && user.email === ''" color="accent" mat-raised-button [routerLink]="['login']">Login</button>
+            <button *ngIf="user && user.email !== ''" color="accent" mat-raised-button (click)="onLogout()">Logout</button>
+        </div>
+    </div>
+</mat-toolbar>

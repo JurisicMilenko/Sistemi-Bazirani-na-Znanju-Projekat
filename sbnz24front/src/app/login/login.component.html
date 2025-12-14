@@ -1,0 +1,9 @@
+<h1>Login!</h1>
+<form (submit)="login($event)">
+    <div>
+        <input type="text" name="email" placeholder="Email" [(ngModel)]="email">
+        <input type="password" name="password" placeholder="Password" [(ngModel)]="password">
+        <button>Login</button>
+    
+    </div>
+    </form>

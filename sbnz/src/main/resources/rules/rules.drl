@@ -1,0 +1,14 @@
+package rules;
+import com.example.sbnz.model.Korisnik
+import com.example.sbnz.model.Profil
+global com.example.sbnz.model.Profil profil
+dialect "mvel"
+global String emailPreporuka;
+rule "test rule"
+when
+	//k Klijent()
+	$p: Profil( $mail: mail)
+then
+	System.out.println("EMail iz droolsa : "+$mail);
+end	
+

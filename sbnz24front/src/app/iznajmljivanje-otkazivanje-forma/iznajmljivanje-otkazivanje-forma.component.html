@@ -1,0 +1,10 @@
+<div class="container">
+    <h2>Navedite razlog otkazivanja:</h2>
+    <form (ngSubmit)="onSubmit()">
+      <mat-form-field class="full-width">
+        <mat-label>Razlog otkazivanja</mat-label>
+        <input matInput [(ngModel)]="razlogOtkazivanja" name="razlogOtkazivanja" required>
+      </mat-form-field>
+      <button mat-raised-button color="primary" type="submit">Potvrdi</button>
+    </form>
+  </div>

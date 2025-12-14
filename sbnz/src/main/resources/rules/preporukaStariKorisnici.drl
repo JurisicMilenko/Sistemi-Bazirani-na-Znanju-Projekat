@@ -1,0 +1,100 @@
+package rules;
+import java.util.Date;
+import java.lang.Boolean;
+import java.util.Collection;
+import java.time.LocalDate;
+import com.example.sbnz.drools.model.PreporuceneObjave;
+import com.example.sbnz.drools.model.ObjavaPopularnost;
+import com.example.sbnz.model.Objava;
+import com.example.sbnz.drools.model.KorisnikoviTagovi;
+import java.util.Collections;
+import java.util.stream.Collectors;
+
+global LocalDate pre24h;
+global java.lang.String korisnikMail;
+
+rule "Objava je nova ako je napravljena u proslih 24h"
+agenda-group "Stari"
+	when
+		$o: ObjavaPopularnost(!novo, objava.datum >= pre24h)
+	then
+	    System.out.println("------ POST NAPRAVLEJN U PROTEKLIH 24H ------");
+		modify($o){setNovo(true)};
+
+end
+
+rule "Popularan tag (pojavljuje se u 5 postova)"
+agenda-group "Stari"
+when
+    $tag: String()
+    $o: ObjavaPopularnost(objava.datum >= pre24h, objava.hashtagovi contains $tag)
+    $count: Number(intValue >= 5) from accumulate(
+        $ob: Objava(datum >= pre24h, hashtagovi contains $tag),
+        count($ob)
+    )
+then
+    System.out.println("------ TAG SE POJAVLJUJE U 5 POSTOVA, POST POSTAJE POPULARAN ------");
+    System.out.println($tag);
+    modify($o){setPopularno(true)};
+end
+
+rule "Popularan tag lajkovan"
+salience 1
+agenda-group "Stari"
+when
+    $tag: String()
+    $l: Ocena(kreator == korisnikMail)
+    $o: ObjavaPopularnost(objava.datum >= pre24h, objava.hashtagovi contains $tag, $l.getObjava() == objava.Id)
+    $o2: ObjavaPopularnost(objava.datum >= pre24h, objava.hashtagovi contains $tag)
+    $p: PreporuceneObjave(!($o2.getObjava() memberOf preporuke))
+    $count: Number(intValue >= 5) from accumulate(
+        $ob: Objava(datum >= pre24h, hashtagovi contains $tag),
+        count($ob)
+    )
+then
+    	System.out.println("DROOLS PREPORUKA OBJAVE (Popularn tag koji korisnik voli):");
+        System.out.println($o.getObjava().getTekst());
+        modify($p){preporuci($o2.getObjava())};
+end
+
+rule "Popularna objava (10+ lajkova + u proteklih 24h)"
+agenda-group "Stari"
+    when
+        $o: ObjavaPopularnost(!popularno, novo, objava.lajkovi >= 10)
+    then
+        System.out.println("------ POST POPULARAN ------");
+        modify($o){setPopularno(true)};
+end
+
+rule "Objava ima tagove koji su relevantni za korisnika"
+agenda-group "Stari"
+    when
+    	$k: KorisnikoviTagovi($t1: tagovi)
+        $o: ObjavaPopularnost($t2: objava.hashtagovi, !tagOverlap)
+        eval(!Collections.disjoint($t1, $t2))
+    then
+        System.out.println("------ TAG OVERLAP ------");
+        modify($o){setTagOverlap(true)};
+end
+
+rule "Preporucena objava sa relevantnim tagovima i popularno"
+agenda-group "Stari"
+    when
+        $o: ObjavaPopularnost(popularno,tagOverlap)
+        $p: PreporuceneObjave(!($o.getObjava() memberOf preporuke))
+    then
+        System.out.println("DROOLS PREPORUKA POPULARNE OBJAVE:");
+        System.out.println($o.getObjava().getTekst());
+        modify($p){preporuci($o.getObjava())};
+end
+
+rule "Preporuci novu objavu"
+agenda-group "Stari"
+    when
+        $o: ObjavaPopularnost(novo)
+        $p: PreporuceneObjave(!($o.getObjava() memberOf preporuke))
+    then
+        System.out.println("DROOLS PREPORUKA NOVE OBJAVE (NEW):");
+        System.out.println($o.getObjava().getTekst());
+        modify($p){preporuci($o.getObjava())};
+end

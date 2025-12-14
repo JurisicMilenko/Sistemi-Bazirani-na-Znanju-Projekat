@@ -1,0 +1,44 @@
+.izlet-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.izlet-item {
+    border-radius: 1rem;
+    margin-bottom: 1rem;
+    padding: 0.5rem;
+    background-color: #f0f0f0;
+    width: 25rem;
+    margin-right: 1rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+.left-group,
+.center-group,
+.right-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.left-group {
+    flex: 1;
+}
+
+.center-group {
+    flex: 1;
+    text-align: center;
+}
+
+.right-group {
+    flex: 1;
+    text-align: right;
+}
+
+.izlet-field {
+    margin-bottom: 1rem;
+}
+
+.izlet-value {
+    margin-left: 1rem;
+}

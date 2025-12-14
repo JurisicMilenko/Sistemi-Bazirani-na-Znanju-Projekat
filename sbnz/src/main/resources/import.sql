@@ -1,0 +1,1 @@
+--INSERT INTO public.korisnik(password, username, email, ime, prezime) VALUES ()

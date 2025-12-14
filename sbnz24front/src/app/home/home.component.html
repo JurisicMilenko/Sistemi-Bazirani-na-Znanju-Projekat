@@ -1,0 +1,153 @@
+<p>home works!</p>
+
+<pre [hidden]="!(ulogovan_korisnik)"><!-- PRIKAZUJE PODATKE KORISNIKA-->
+    <p>Podaci korisnika:</p>
+    {{ user | json}}
+</pre>
+
+<pre [hidden]="!(ulogovan_korisnik)">
+    <h3>Svoji postovi</h3>
+    <table mat-table [dataSource]="objaveSelf">
+        <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef> Id Objave </th>
+            <td mat-cell *matCellDef="let element">{{element.id}} </td>
+        </ng-container>
+ 
+        <ng-container matColumnDef="tekst">
+            <th mat-header-cell *matHeaderCellDef> Tekst </th>
+            <td mat-cell *matCellDef="let element">{{element.tekst}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="hashtagovi">
+            <th mat-header-cell *matHeaderCellDef> Hashtagovi </th>
+            <td mat-cell *matCellDef="let element"> {{element.hashtagovi}} </td>
+        </ng-container>
+        <ng-container matColumnDef="lajkovi">
+            <th mat-header-cell *matHeaderCellDef> Lajkovi </th>
+            <td mat-cell *matCellDef="let element"> {{element.lajkovi}} </td>
+        </ng-container>
+        <ng-container matColumnDef="kreator">
+            <th mat-header-cell *matHeaderCellDef> Kreator </th>
+            <td mat-cell *matCellDef="let element"> {{element.kreator}} </td>
+        </ng-container>
+        <ng-container matColumnDef="datum">
+            <th mat-header-cell *matHeaderCellDef> Datum </th>
+            <td mat-cell *matCellDef="let element"> {{element.datum}} </td>
+        </ng-container>
+        <ng-container matColumnDef="like">
+            <th mat-header-cell *matHeaderCellDef> Like </th>
+            <td mat-cell *matCellDef="let element">
+                <button mat-button color="primary" (click)="Like(element)">Like</button>
+            </td>
+        </ng-container>
+        <ng-container matColumnDef="prijavi">
+            <th mat-header-cell *matHeaderCellDef> Prijavi </th>
+            <td mat-cell *matCellDef="let element">
+                <button mat-button color="primary" (click)="Prijavi(element)">Prijavi</button>
+            </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+</pre>
+
+<pre [hidden]="!(ulogovan_korisnik)">
+    <h3>Prijatelji Postovi</h3>
+    <table mat-table [dataSource]="objavePrijatelji">
+        <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef> Id Objave </th>
+            <td mat-cell *matCellDef="let element">{{element.id}} </td>
+        </ng-container>
+ 
+        <ng-container matColumnDef="tekst">
+            <th mat-header-cell *matHeaderCellDef> Tekst </th>
+            <td mat-cell *matCellDef="let element">{{element.tekst}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="hashtagovi">
+            <th mat-header-cell *matHeaderCellDef> Hashtagovi </th>
+            <td mat-cell *matCellDef="let element"> {{element.hashtagovi}} </td>
+        </ng-container>
+        <ng-container matColumnDef="lajkovi">
+            <th mat-header-cell *matHeaderCellDef> Lajkovi </th>
+            <td mat-cell *matCellDef="let element"> {{element.lajkovi}} </td>
+        </ng-container>
+        <ng-container matColumnDef="kreator">
+            <th mat-header-cell *matHeaderCellDef> Kreator </th>
+            <td mat-cell *matCellDef="let element"> {{element.kreator}} </td>
+        </ng-container>
+        <ng-container matColumnDef="datum">
+            <th mat-header-cell *matHeaderCellDef> Datum </th>
+            <td mat-cell *matCellDef="let element"> {{element.datum}} </td>
+        </ng-container>
+        <ng-container matColumnDef="like">
+            <th mat-header-cell *matHeaderCellDef> Like </th>
+            <td mat-cell *matCellDef="let element">
+                <button mat-button color="primary" (click)="Like(element)">Like</button>
+            </td>
+        </ng-container>
+        <ng-container matColumnDef="prijavi">
+            <th mat-header-cell *matHeaderCellDef> Prijavi </th>
+            <td mat-cell *matCellDef="let element">
+                <button mat-button color="primary" (click)="Prijavi(element)">Prijavi</button>
+            </td>
+        </ng-container>
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+</pre>
+
+<pre [hidden]="!(ulogovan_korisnik)">
+    <h3>Recommended Postovi</h3>
+    <table mat-table [dataSource]="objavePreporuke">
+        <ng-container matColumnDef="id">
+            <th mat-header-cell *matHeaderCellDef> Id Objave </th>
+            <td mat-cell *matCellDef="let element">{{element.id}} </td>
+        </ng-container>
+ 
+        <ng-container matColumnDef="tekst">
+            <th mat-header-cell *matHeaderCellDef> Tekst </th>
+            <td mat-cell *matCellDef="let element">{{element.tekst}} </td>
+        </ng-container>
+
+        <ng-container matColumnDef="hashtagovi">
+            <th mat-header-cell *matHeaderCellDef> Hashtagovi </th>
+            <td mat-cell *matCellDef="let element"> {{element.hashtagovi}} </td>
+        </ng-container>
+        <ng-container matColumnDef="lajkovi">
+            <th mat-header-cell *matHeaderCellDef> Lajkovi </th>
+            <td mat-cell *matCellDef="let element"> {{element.lajkovi}} </td>
+        </ng-container>
+        <ng-container matColumnDef="kreator">
+            <th mat-header-cell *matHeaderCellDef> Kreator </th>
+            <td mat-cell *matCellDef="let element"> {{element.kreator}} </td>
+        </ng-container>
+        <ng-container matColumnDef="datum">
+            <th mat-header-cell *matHeaderCellDef> Datum </th>
+            <td mat-cell *matCellDef="let element"> {{element.datum}} </td>
+        </ng-container>
+        <ng-container matColumnDef="like">
+            <th mat-header-cell *matHeaderCellDef> Like </th>
+            <td mat-cell *matCellDef="let element">
+                <button mat-button color="primary" (click)="Like(element)">Like</button>
+            </td>
+        </ng-container>
+        <ng-container matColumnDef="prijavi">
+            <th mat-header-cell *matHeaderCellDef> Prijavi </th>
+            <td mat-cell *matCellDef="let element">
+                <button mat-button color="primary" (click)="Prijavi(element)">Prijavi</button>
+            </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+</pre>
+
+<button class="submit-dugme" mat-raised-button color="primary" (click)="Losi()">Nadji lose korisnike</button>
+<!--<button (click)="login()" [hidden]="!ulogovan_klijent">LOGIN</button>-->
+
+<!--<button (click)="logout()" [hidden]="ulogovan_klijent">Logout</button>-->
+<!--<button (click)="refreshToken()">Refresh Token</button>-->
+
+

@@ -1,0 +1,22 @@
+<div>
+    <div class="naslov">
+        <h2>Iznajmljivanja</h2>
+    </div>
+    <div *ngFor="let iznajmljivanje of iznajmljivanja" class="iznajmljivanje-item">
+        <div>Automobil: {{ iznajmljivanje.nazivAutomobila }}</div>
+        <div>Vreme zakazivanja: {{ iznajmljivanje.vremeZakazivanja | date: 'dd-MM-yyyy HH:mm' }}</div>
+        <div *ngIf="iznajmljivanje.vremeOtkazivanja">Vreme otkazivanja: {{ iznajmljivanje.vremeOtkazivanja | date:
+            'dd-MM-yyyy HH:mm' }}</div>
+        <div *ngIf="iznajmljivanje.vremePreuzimanja">Vreme preuzimanja: {{ iznajmljivanje.vremePreuzimanja | date:
+            'dd-MM-yyyy HH:mm' }}</div>
+        <div>Vreme roka za vracanje: {{ iznajmljivanje.vremeRokaZaVracanje | date: 'dd-MM-yyyy HH:mm' }}</div>
+        <div *ngIf="iznajmljivanje.vremeVracanja">Vreme vracanja: {{ iznajmljivanje.vremeVracanja | date: 'dd-MM-yyyy
+            HH:mm' }}</div>
+        <div *ngIf="iznajmljivanje.razlogOtkazivanja">Razlog otkazivanja: {{ iznajmljivanje.razlogOtkazivanja }}</div>
+        <div *ngIf="iznajmljivanje.stanjeAutomobila">Stanje automobila: {{
+            stanjeAutomobila[iznajmljivanje.stanjeAutomobila] }}</div> 
+        <button color="primary" mat-button *ngIf="!iznajmljivanje.vremePreuzimanja && !iznajmljivanje.vremeOtkazivanja" (click)="preuzmi(iznajmljivanje)">Preuzmi</button>
+        <button color="primary" mat-button *ngIf="!iznajmljivanje.vremePreuzimanja && !iznajmljivanje.vremeOtkazivanja" (click)="otkazi(iznajmljivanje)">Otkaži</button>
+        <button color="primary" mat-button *ngIf="iznajmljivanje.vremePreuzimanja && !iznajmljivanje.vremeVracanja" (click)="vrati(iznajmljivanje)">Vrati</button>
+    </div>
+</div>

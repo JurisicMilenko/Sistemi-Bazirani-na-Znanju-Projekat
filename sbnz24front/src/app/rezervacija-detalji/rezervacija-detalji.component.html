@@ -1,0 +1,19 @@
+<h2>Detalji rezervacije</h2>
+<!--<div>{{rez| json}}</div>-->
+<div  >
+    <div class="container" >
+        <p>Id rezervacije: {{rez.id}}</p>
+        <p>id aranzmana : <a href="aranzmani/{{rez.aranzmanId}}">{{rez.aranzmanId}}</a></p>
+        <p>id Klijenta : {{rez.klijentId}} </p>
+        <p *ngIf="rez.nazivAutomobila">Naziv automobila : {{rez.nazivAutomobila}}</p>
+        <p>Tip Rezervacije : {{rez.tipRez}}</p>
+        <p>Broj gositiju : {{rez.brojGostiju}}</p>
+        <p>Ukupna cena : {{rez.cenaUkupna}}</p>
+        <p>Cena sa popustom : {{rez.cenaUkupna}}</p>
+        <h4>Termin aranzmana : TO DO ! (Nije implementirano za kt1)</h4>
+    </div>
+    <div class="container">
+        <p>Lista prijavljenih izleta ;</p>
+        <app-izleti class="izleti" [izleti]="rez.izleti"></app-izleti>
+    </div>
+</div>

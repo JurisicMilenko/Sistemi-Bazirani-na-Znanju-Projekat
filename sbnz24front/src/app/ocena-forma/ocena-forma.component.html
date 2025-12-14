@@ -1,0 +1,16 @@
+<form [formGroup]="ocenaForm" (ngSubmit)="onSubmit()" class="container">
+    <h2>Unesite vašu ocenu za aranžman</h2>
+    <div class="form-container">
+        <mat-form-field>
+            <mat-label>Ocena</mat-label>
+            <mat-select formControlName="ocena" placeholder="Izaberite ocenu">
+                <mat-option *ngFor="let ocena of [1, 2, 3, 4, 5]" [value]="ocena">{{ ocena }}</mat-option>
+            </mat-select>
+            <mat-error *ngIf="ocenaForm.get('ocena')?.hasError('required')">
+                Ocena je obavezna
+            </mat-error>
+        </mat-form-field>
+
+        <button mat-raised-button color="primary" type="submit" [disabled]="ocenaForm.invalid">Potvrdi</button>
+    </div>
+</form>

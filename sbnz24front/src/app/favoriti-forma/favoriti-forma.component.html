@@ -1,0 +1,25 @@
+<div class="container">
+    <h1>Preference</h1>
+    <div class="pref-container">
+        <div class="dest-container">
+            <h2>Destinacije</h2>
+            <div class="dest-odabir">
+                <mat-select placeholder="Izaberite destinaciju" [(value)]="izabranaDestinacija">
+                    <mat-option *ngFor="let location of lokacijaOptions" [value]="location">{{ location.replace('_', '
+                        ')}}</mat-option>
+                </mat-select>
+                <button color="primary" (click)="dodajLokaciju()" mat-icon-button>
+                    <mat-icon class="ikona">add</mat-icon>
+                </button>
+            </div>
+            <div class="lokacije">
+                <p *ngFor="let location of lokacije">{{ location.replace('_', ' ')}}</p>
+            </div>
+        </div>
+        <div class="izlet-container">
+            <h2>Izleti</h2>
+            <mat-checkbox *ngFor="let izlet of izletTipOptions" (change)="onCheckboxChange($event, izlet)">{{izlet}}</mat-checkbox>
+        </div>
+    </div>
+    <button mat-raised-button color="primary" (click)="onSubmit()" [disabled]="!(lokacije.length >= 7 && lokacije.length <= 10) || izleti.length != 3">Potvrdi</button>
+</div>

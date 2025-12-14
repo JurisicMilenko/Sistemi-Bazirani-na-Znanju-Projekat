@@ -1,0 +1,33 @@
+<form [formGroup]="registracijaForm">
+    <div class="form-container">
+        <h1>Registracija</h1>
+
+        <mat-form-field>
+            <mat-label>Email</mat-label>
+            <input matInput formControlName="mail" required>
+            <mat-error *ngIf="registracijaForm.get('mail')?.hasError('mail')">Neispravan format email-a</mat-error>
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Šifra</mat-label>
+            <input matInput formControlName="sifra" required>
+            <mat-error *ngIf="registracijaForm.get('sifra')?.hasError('required')">Šifra je obavezna</mat-error>
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Ime</mat-label>
+            <input matInput formControlName="ime" required>
+            <mat-error *ngIf="registracijaForm.get('ime')?.hasError('required')">Ime je obavezno</mat-error>
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Prezime</mat-label>
+            <input matInput formControlName="prezime" required>
+            <mat-error *ngIf="registracijaForm.get('prezime')?.hasError('required')">Prezime je obavezno</mat-error>
+        </mat-form-field>
+        <mat-form-field>
+            <mat-label>Lokacija</mat-label>
+            <input matInput formControlName="lokacija" required>
+            <mat-error *ngIf="registracijaForm.get('prezime')?.hasError('required')">Prezime je obavezno</mat-error>
+        </mat-form-field>
+
+        <button class="submit-dugme" mat-raised-button color="primary" (click)="onSubmit()">Potvrdi</button>
+    </div>
+</form>

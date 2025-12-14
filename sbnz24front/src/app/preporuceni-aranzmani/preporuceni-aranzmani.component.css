@@ -1,0 +1,35 @@
+.aranzmani {
+    overflow-y: auto;
+    height: 80%;
+    width: 50%;
+    margin-left: 1rem;
+}
+
+.aranzman {
+    border-radius: 1rem;
+    margin-bottom: 1rem;
+    padding: 0.5rem;
+    cursor: pointer;
+    background-color: #f0f0f0;
+}
+
+.naslov {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.detalji {
+    margin-top: 0.25rem;
+}
+
+.glavni-naslov {
+    margin-left: 1rem;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.ikona {
+    transform: scale(2);
+ }

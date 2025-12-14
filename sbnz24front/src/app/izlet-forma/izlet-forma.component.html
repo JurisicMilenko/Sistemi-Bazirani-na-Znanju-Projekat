@@ -1,0 +1,59 @@
+<form [formGroup]="izletForm" (ngSubmit)="onSubmit()">
+    <div class="form-container">
+      <mat-form-field>
+        <mat-label>Naziv</mat-label>
+        <input matInput formControlName="naziv" placeholder="Unesite naziv">
+        <mat-error *ngIf="izletForm.get('naziv')?.hasError('required')">
+          Naziv je obavezan
+        </mat-error>
+      </mat-form-field>
+  
+      <mat-form-field>
+        <mat-label>Cena</mat-label>
+        <input matInput formControlName="cena" placeholder="Unesite cenu" type="number">
+        <mat-error *ngIf="izletForm.get('cena')?.hasError('required')">
+          Cena je obavezna
+        </mat-error>
+      </mat-form-field>
+  
+      <mat-form-field>
+        <mat-label>Lokacija</mat-label>
+        <mat-select formControlName="lokacija" placeholder="Izaberite lokaciju">
+          <mat-option *ngFor="let location of lokacijaOptions" [value]="location">{{ location.replace('_', ' ') }}</mat-option>
+        </mat-select>
+        <mat-error *ngIf="izletForm.get('lokacija')?.hasError('required')">
+          Lokacija je obavezna
+        </mat-error>
+      </mat-form-field>
+  
+      <mat-form-field>
+        <mat-label>Tip</mat-label>
+        <mat-select formControlName="tip" placeholder="Izaberite tip">
+          <mat-option *ngFor="let tip of izletTipOptions" [value]="tip">{{ tip }}</mat-option>
+        </mat-select>
+        <mat-error *ngIf="izletForm.get('tip')?.hasError('required')">
+          Tip je obavezan
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Max osoba</mat-label>
+        <input matInput formControlName="maxOsoba" placeholder="Unesite max osoba" type="number">
+        <mat-error *ngIf="izletForm.get('maxOsoba')?.hasError('required')">
+          Max osoba je obavezno
+        </mat-error>
+      </mat-form-field>
+
+      <mat-form-field>
+        <mat-label>Datum</mat-label>
+        <input matInput [matDatepicker]="datePicker" formControlName="datum" placeholder="Izaberite datum">
+        <mat-datepicker-toggle matSuffix [for]="datePicker"></mat-datepicker-toggle>
+        <mat-datepicker #datePicker></mat-datepicker>
+        <mat-error *ngIf="izletForm.get('datum')?.hasError('required')">
+          Datum je obavezan
+        </mat-error>
+      </mat-form-field>
+  
+      <button mat-raised-button color="primary" type="submit" [disabled]="izletForm.invalid">Potvrdi</button>
+    </div>
+  </form>

@@ -1,0 +1,48 @@
+package rules;
+import java.util.Date;
+import java.lang.Boolean;
+import java.util.Collection;
+import java.time.LocalDate;
+import com.example.sbnz.drools.model.PreporuceneObjave;
+import com.example.sbnz.drools.model.ObjavaPopularnost;
+import com.example.sbnz.model.Objava;
+import com.example.sbnz.drools.model.KorisnikoviTagovi;
+import java.util.Collections;
+import java.util.stream.Collectors;
+import com.example.sbnz.model.Ocena;
+
+global LocalDate pre72h;
+global java.lang.String korisnikMail;
+
+
+/*rule "slicna objava"
+agenda-group "Stari"
+when
+	$o: Objava()
+	$p: Profil(mail == korisnikMail)
+	not Ocena(kreator == korisnikMail, objava == $o.getId())
+	$o2: Objava(id!=$o.getId())
+	exists(Ocena(kreator == korisnikMail, objava == $o2.getId())
+		
+		
+then
+	System.out.println("idk");
+end
+
+
+rule "Lajkovao 3 posta sa tim tagom u 3 dana"
+agenda-group "Stari"
+when
+	$t: String()
+	$l: Ocena(kreator == korisnikMail)
+	$o: Objava($t memberOf hashtagovi, datum >= pre72h, $l.getObjava() == Id)
+	$o2: Objava($t memberOf hashtagovi, datum >= pre72h)
+    $count: Number(intValue >= 3) from accumulate(
+    	$l1: Ocena(kreator == korisnikMail);
+        $o1: Objava($t memberOf hashtagovi, datum >= pre72h, $l1.getObjava() == Id),
+		count($o1)
+    )
+then
+	System.out.println("------ TAG LAJKOVAN 3 PUTA U 24H ------");
+	System.out.println($t);
+end*/

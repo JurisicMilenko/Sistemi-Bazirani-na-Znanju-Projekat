@@ -1,0 +1,36 @@
+<div class="izlet-container">
+    <div *ngFor="let izlet of izleti" class="izlet-item">
+        <div class="left-group">
+            <div class="izlet-field">
+                <div>Naziv:</div>
+                <div class="izlet-value">{{ izlet.naziv }}</div>
+            </div>
+            <div class="izlet-field">
+                <div>Cena:</div>
+                <div class="izlet-value">{{ izlet.cena }}</div>
+            </div>
+        </div>
+
+        <div class="center-group">
+            <div class="izlet-field">
+                <div>Lokacija:</div>
+                <div class="izlet-value">{{ izlet.lokacija.replace('_', ' ') }}</div>
+            </div>
+            <div class="izlet-field">
+                <div>Tip:</div>
+                <div class="izlet-value">{{ izlet.tip }}</div>
+            </div>
+        </div>
+
+        <div class="right-group">
+            <div class="izlet-field">
+                <div>Max osoba:</div>
+                <div class="izlet-value">{{ izlet.maxOsoba }}</div>
+            </div>
+            <div class="izlet-field">
+                <div>Datum:</div>
+                <div class="izlet-value">{{ izlet.datum | date:'shortDate' }}</div>
+            </div>
+        </div>
+    </div>
+</div>

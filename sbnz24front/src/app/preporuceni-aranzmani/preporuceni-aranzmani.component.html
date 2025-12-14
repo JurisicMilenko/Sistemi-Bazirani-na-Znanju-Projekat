@@ -1,0 +1,15 @@
+<div class="glavni-naslov">
+    <h1>Preporučeni aranžmani</h1>
+</div>
+<div class="aranzmani">
+    <div *ngFor="let aranzman of preporuceniAranzmani" class="aranzman" [routerLink]="['/aranzmani', aranzman.id]">
+      <div class="naslov">
+        <h3>{{ aranzman.naziv }}</h3>
+      </div>
+      <div class="detalji">
+        <p>Lokacija: {{ aranzman.lokacija.replace('_', ' ') }}</p>
+        <p>Cena: {{ aranzman.cena }}</p>
+        <p>Prosečna ocena: {{ aranzman.prosecnaOcena }}</p>
+      </div>
+    </div>
+  </div>

@@ -1,0 +1,84 @@
+package rules;
+import java.util.Date;
+import java.lang.Boolean;
+import java.util.Collection;
+import java.time.LocalDate;
+import com.example.sbnz.drools.model.PreporuceneObjave;
+import com.example.sbnz.drools.model.ObjavaPopularnost;
+import com.example.sbnz.model.Objava;
+import com.example.sbnz.drools.model.KorisnikoviTagovi;
+import java.util.Collections;
+import java.util.stream.Collectors;
+import com.example.sbnz.drools.model.DetektovaniKorisnici;
+import com.example.sbnz.model.Blok;
+import com.example.sbnz.model.Prijava;
+
+
+
+global LocalDate pre24h;
+global LocalDate pre48h;
+
+rule "4 bloka u 24h"
+agenda-group "Losi"
+when
+    $p: Profil()
+    $d: DetektovaniKorisnici(!($p memberOf korisnici))
+    $count: Number(intValue >= 4) from accumulate(
+        $b: Blok(korisnik2 == $p.getMail(), date >= pre24h),
+		count($b)
+    )
+then
+    System.out.println("------ OSOBA BLOKOVANA BAR 4 PUTA U 24H ------");
+    System.out.println($p.getMail() +" " + $count);
+    modify($d){preporuci($p)};
+end
+
+rule "Post prijavljen 5 puta u 24h"
+agenda-group "Losi"
+when
+    $p: Profil()
+    $d: DetektovaniKorisnici(!($p memberOf korisnici))
+    $count: Number(intValue >= 5) from accumulate(
+        $pr: Prijava(kreatorObjava == $p.getMail(), date >= pre24h),
+		count($pr)
+    )
+then
+    System.out.println("------ OSOBIN POST PRIJAVLJEN BAR 5 PUTA U 24H ------");
+    System.out.println($p.getMail() +" " + $count);
+    modify($d){preporuci($p)};
+end
+
+rule "Post prijavljen 8 puta u 48h"
+salience 1
+agenda-group "Losi"
+when
+    $p: Profil()
+    $d: DetektovaniKorisnici(!($p memberOf korisnici))
+    $count: Number(intValue >= 8) from accumulate(
+        $pr: Prijava(kreatorObjava == $p.getMail(), date >= pre48h),
+		count($pr)
+    )
+then
+    System.out.println("------ OSOBIN POST PRIJAVLJEN BAR 8 PUTA U 48H ------");
+    System.out.println($p.getMail() +" " + $count);
+    modify($d){preporuci($p)};
+end
+
+rule "2 bloka i 4 prijave 24h"
+agenda-group "Losi"
+when
+    $p: Profil()
+    $d: DetektovaniKorisnici(!($p memberOf korisnici))
+    $count: Number(intValue >= 2) from accumulate(
+        $b: Blok(korisnik2 == $p.getMail(), date >= pre24h),
+		count($b)
+    )
+    $count2: Number(intValue >= 4) from accumulate(
+        $pr: Prijava(kreatorObjava == $p.getMail(), date >= pre48h),
+		count($pr)
+    )
+then
+    System.out.println("------ BLOKIRAN 2 PUTA I PRIJAVLJEN 4 ------");
+    System.out.println($p.getMail() +" " + $count);
+    modify($d){preporuci($p)};
+end
